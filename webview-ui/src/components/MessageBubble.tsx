@@ -776,7 +776,7 @@ function ActivityBar({ activity, isStreaming, isLast }: { activity: ActivityBloc
 	const hasExpandableContent = hasReasoning || barCalls.length > 0;
 
 	return (
-		<div class={`activity-bar${blockActive ? ' active' : ''}`}>
+		<div class={`activity-bar${blockActive ? ' active' : ''}${cardCalls.length > 0 ? ' has-permission' : ''}`}>
 			<div class="activity-bar-header" onClick={() => hasExpandableContent && setExpanded(v => !v)}>
 				<div class="activity-bar-center" ref={centerRef}>
 					{(() => {

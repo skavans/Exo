@@ -10,6 +10,22 @@
 	isolation: isolate;
 	margin-top: var(--ct-space-sm);
 	margin-bottom: var(--ct-space-sm);
+	transition: opacity var(--ct-transition-smooth), margin var(--ct-transition-smooth);
+}
+
+/* --- Past bars: almost invisible ---
+   Only the CURRENT (active) bar keeps full brightness; finished bars fade to a
+   whisper so a tool-heavy turn stops striping the chat (text / bar / text / bar).
+   Hover anywhere on the bar brings it back to full — history stays readable
+   where the mouse points. Bars holding a pending permission card are never dimmed. */
+.activity-bar:not(.active):not(.has-permission) {
+	opacity: 0.38;
+	margin-top: var(--ct-space-2xs);
+	margin-bottom: var(--ct-space-2xs);
+}
+
+.activity-bar:not(.active):not(.has-permission):hover {
+	opacity: 1;
 }
 
 /* --- Header (clickable row) --- */
